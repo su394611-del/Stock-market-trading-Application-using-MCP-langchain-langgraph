@@ -605,7 +605,7 @@ function notes() {
 }
 
 /* ---------------- height reporting for the parent iframe ---------------- */
-function reportHeight() { try { if (window.parent !== window) window.parent.postMessage({type: "agent-lab:height", height: Math.ceil(document.querySelector(".lab").getBoundingClientRect().height) + 2}, "*"); } catch (e) { /* not embedded */ } }
+function reportHeight() { try { if (window.parent !== window) window.parent.postMessage({type: "agent-lab:height", height: Math.ceil(document.querySelector(".lab").getBoundingClientRect().height) + 2}, location.origin); } catch (e) { /* not embedded */ } }
 
 if (!EV.runs.length) { document.querySelector(".lab").append(el("p", {class: "panel", text: "No lab data found. Run: python lab/run_agent_lab.py"})); return; }
 badges();
